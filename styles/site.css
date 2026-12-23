@@ -93,7 +93,9 @@ main p, main li { text-wrap: pretty; }
 .map-card .body { padding: 1rem 1.2rem 1.25rem; }
 .map-card h3 { margin: 0 0 .3rem; color: #fff; font-size: 1.3rem; }
 .map-card h3 a { color: #fff; text-decoration: underline; text-decoration-color: var(--line); }
-.map-card h3 a::after { content: ""; position: absolute; inset: 0; }
+/* The map link covers the whole card. Quarto adds its own "#" link to headings; keep that out, or it covers the card instead. */
+.map-card h3 a:not(.anchorjs-link)::after { content: ""; position: absolute; inset: 0; }
+.map-card .anchorjs-link { display: none; }
 .map-card p { margin: 0; }
 .map-card:hover { border-color: var(--line-light); }
 .map-card:focus-within { outline: 3px solid var(--peak); outline-offset: 2px; }
