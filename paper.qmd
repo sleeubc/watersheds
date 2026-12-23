@@ -8,7 +8,11 @@ toc: false
 [Read the paper on SSRN]({{< var links.paper >}}){.button .button-solid} [Open the slides]({{< var links.slides >}}){.button}
 :::
 
-The **slides** ({{< var updated.slides >}}) update the US estimates and the comparison with the density-threshold method. The **working paper** ({{< var updated.draft >}}) also covers global eFUA boundaries and the population share of each country's largest city.
+::: {.source .ssrn-history}
+**SSRN draft** [First posted {{< var ssrn.posted >}}]{} [Last revised {{< var ssrn.revised >}}]{}
+:::
+
+The **slides** ({{< var updated.slides >}}) update the US estimates and the comparison with the density-threshold method. The **working paper** also covers global eFUA boundaries and the population share of each country's largest city.
 
 [How to cite and BibTeX](#cite) · [Authors and contact](#authors)
 

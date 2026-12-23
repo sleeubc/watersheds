@@ -15,9 +15,13 @@ authors:
   sanghoon: https://blogs.ubc.ca/sanghoonlee/
   seunghoon: https://sites.google.com/view/seunghoon/home
 
+# SSRN posting history. The citation uses the date printed on the manuscript.
+ssrn:
+  posted: "22 Nov 2023"
+  revised: "16 Oct 2025"
+
 # Update these dates when an output changes, independently of site builds.
 updated:
-  draft: "15 Oct 2025"       # Date on the SSRN draft
   slides: "17 Jul 2026"      # Published slide deck on GitHub Pages
   explorers:                 # Last modification of the live app builds (UTC)
     us: "28 Aug 2026"

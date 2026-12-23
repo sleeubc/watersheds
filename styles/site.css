@@ -39,6 +39,7 @@ main p, main li { text-wrap: pretty; }
 .lead-in { font-size: 1.18rem; line-height: 1.5; color: var(--muted); }
 .wrap { width: min(1210px, 100% - 3rem); margin-inline: auto; }
 .source { font-size: .88rem; color: var(--muted); }
+.ssrn-history span::before { content: "· "; }
 
 /* Reserve room for the fixed header without shifting the target after page load. */
 section[id] { scroll-margin-top: 5rem; }
@@ -61,27 +62,40 @@ section:target::before { display: none !important; } /* Quarto injects a spacer 
 
 /* ---------- Home: hero ---------- */
 #quarto-content > .home { padding-top: 0; }
-.hero { background: #050a10; color: #e2eaf1; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; padding-block: clamp(1.8rem, 3.4vw, 3rem); }
+/* Introduction and map share the dark panel. The resources span the full width. */
+.hero {
+  --gutter: max(1.5rem, (100% - 1210px) / 2);
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 46fr) clamp(2rem, 4vw, 4rem) minmax(0, 54fr) var(--gutter);
+  grid-template-areas: ". intro . map ." "outputs outputs outputs outputs outputs";
+  align-items: center;
+  background: #050a10;
+  color: #e2eaf1;
+}
+.hero .intro { grid-area: intro; padding-block: 2rem; }
+.hero .stage-panel { grid-area: map; padding-block: clamp(1.3rem, 3.4vh, 2.25rem); }
 .hero h1 { color: #fff; font-size: clamp(2.5rem, 5vw, 3.65rem); line-height: 1.04; letter-spacing: -.03em; margin: 0; }
 .hero .subtitle { font: italic clamp(1.15rem, 2vw, 1.5rem)/1.35 var(--serif); color: var(--line-light); margin: .6rem 0 1rem; }
 .hero .pitch { text-wrap: pretty; font-size: 1.15rem; line-height: 1.5; max-width: 25em; }
 .hero .authors { color: #b4c1ce; line-height: 1.65; }
-.hero .authors p { display: flex; flex-wrap: wrap; column-gap: 1.3rem; }
-.hero a { color: #fff; text-decoration-color: #8196ab; }
-.hero a:hover { color: var(--peak); text-decoration-color: currentColor; }
+.hero .authors p { margin-bottom: 0; display: flex; flex-wrap: wrap; column-gap: 1.3rem; }
+.hero .authors a { color: #fff; text-decoration-color: #8196ab; }
+.hero :is(.authors, .stage-tools) a:hover { color: var(--peak); text-decoration-color: currentColor; }
 
-/* Each link carries its own release date. */
-.outputs { margin-top: 1.2rem; line-height: 1.3; }
-.output-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
-.output-pair a { display: grid; text-decoration: none; padding-block: .25rem; gap: .2rem; }
-.output-pair a > span { font-weight: 600; font-size: 1.09em; }
-.output-pair a > span::after { content: "↗" / ""; margin-left: .4em; color: var(--peak); font-size: .85em; }
-.output-pair small { color: #bccbda; font-size: .87em; font-variant-numeric: tabular-nums; }
-.output-pair.papers a > span { color: var(--peak); font-size: 1.2em; }
-.output-pair a:hover > span { text-decoration: underline; }
-.outputs h2 { display: flex; align-items: center; gap: .6rem; color: var(--line-light); font: 600 .8em/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; margin: .85rem 0 .12rem; }
-.outputs h2::after { content: ""; flex: 1; height: 1px; background: #344250; }
+/* Research links and their individual update dates. */
+.outputs { grid-area: outputs; background: var(--wash); border-bottom: 1px solid var(--rule); line-height: 1.3; }
+.outputs .wrap { padding-block: 1.45rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); --group-gap: clamp(1rem, 3vw, 2.3rem); gap: var(--group-gap); }
+.output-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: .5rem .85rem; }
+/* Let the SSRN dates borrow space from the shorter slides link. */
+.output-group:first-child { grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr); }
+/* Quarto sets a top margin on mobile headings. */
+.output-group h2 { grid-column: 1/-1; margin: 0 !important; color: var(--muted); font: 600 .8rem/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.output-group a { display: grid; align-content: start; gap: .2rem; text-decoration: none; }
+.output-group a > span { font-weight: 600; font-size: 1.08rem; }
+.output-group a > span::after { content: "↗" / ""; margin-left: .28em; font-size: .85em; }
+.output-group a:hover > span { text-decoration: underline; }
+.output-group small { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
+.output-group a:focus-visible { outline-color: var(--blue); }
 .map-card .body:has(.explorer-date) { display: flex; flex-direction: column; flex: 1; }
 .map-card .body:has(.explorer-date) p:last-child { margin-top: auto; }
 .map-card .explorer-date { display: block; font-size: .9rem; color: #bfccd9; margin-top: .8rem; }
@@ -240,14 +254,33 @@ summary { cursor: pointer; color: var(--blue); font-weight: 600; }
 #cite pre.sourceCode code > span { display: inline; }
 
 /* ---------- Small screens ---------- */
+@media (min-width: 901px) {
+  .output-group { position: relative; }
+  .output-group + .output-group::before { content: ""; position: absolute; inset-block: .2rem; left: calc(var(--group-gap) / -2); border-left: 1px solid var(--rule); }
+  .output-group a > span { font-size: clamp(.88rem, 1.74vw, 1.08rem); }
+  .output-group small { font-size: clamp(.76rem, 1.44vw, .88rem); }
+}
+@media (min-width: 901px) and (max-width: 1060px) {
+  .outputs .wrap { --group-gap: 1.25rem; }
+  .output-group { column-gap: .4rem; }
+}
+@media (min-width: 901px) and (max-height: 780px) {
+  .hero .stage-panel { padding-block: .8rem; }
+  .stage-panel .caption { margin-top: .55rem; }
+  .outputs .wrap { padding-block: .65rem; }
+  .output-group { row-gap: .3rem; }
+}
 @media (max-width: 1060px) {
   .hero .pitch { font-size: 1.05rem; }
-  .outputs { font-size: .93rem; }
   .stage-panel .caption { min-height: 4.2em; }
 }
 @media (max-width: 900px) {
-  .hero .wrap, .idea, .paper-row { grid-template-columns: minmax(0, 1fr); }
-  .hero .wrap { max-width: 660px; gap: 1.7rem; }
+  .idea, .paper-row { grid-template-columns: minmax(0, 1fr); }
+  .hero { grid-template-columns: 1fr; grid-template-areas: "intro" "outputs" "map"; }
+  .hero .intro, .hero .stage-panel, .outputs .wrap { width: min(660px, 100% - 3rem); margin-inline: auto; }
+  .outputs .wrap { grid-template-columns: 1fr; gap: 1.1rem; }
+  .output-group h2 { display: flex; align-items: center; gap: .75rem; }
+  .output-group h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
   .hero h1 { font-size: clamp(2rem, 9.6vw, 3rem); max-width: 9em; }
   .hero .subtitle { margin-block: .45rem 1rem; }
   .hero .pitch { max-width: none; }
@@ -259,21 +292,25 @@ summary { cursor: pointer; color: var(--blue); font-weight: 600; }
   .facts h3 { margin-bottom: .4rem; }
 }
 @media (max-width: 640px) {
+  .ssrn-history span { display: block; }
+  .ssrn-history span::before { content: none; }
   .navbar-title { font-size: clamp(.8rem, 4.5vw, .98rem); }
   .navbar .navbar-brand-container { max-width: calc(100% - 58px); margin-inline: 0 !important; }
   .navbar .navbar-brand { margin-right: 0; }
   .navbar-title::before { display: none; }
   .navbar .navbar-container { padding-inline: .4rem; }
   .wrap { width: calc(100% - 2rem); }
-  .hero .wrap { padding-block: 1.3rem; gap: 1.2rem; }
+  .hero .intro, .hero .stage-panel, .outputs .wrap { width: calc(100% - 2rem); padding-block: 1.3rem; }
   .hero .subtitle { margin-block: .35rem .7rem; }
-  .hero .pitch p, .hero .authors p { margin-bottom: .6rem; }
+  .hero .pitch p { margin-bottom: .6rem; }
   .hero .pitch { font-size: 1rem; }
   .hero .authors { font-size: .9rem; }
-  .outputs { margin-top: .7rem; font-size: .9rem; }
-  .outputs h2 { margin-top: .5rem; }
-  .output-pair { gap: .7rem; }
-  .output-pair a { gap: .12rem; }
+  .outputs .wrap { gap: .85rem; padding-block: 1.05rem; }
+  .output-group { gap: .22rem .7rem; }
+  .output-group h2 { font-size: .74rem; }
+  .output-group a { gap: .1rem; }
+  .output-group a > span { font-size: 1rem; }
+  .output-group small { font-size: .82rem; }
   .stage-tools a { font-size: .85rem; }
   .regions button { padding-inline: .62rem; font-size: .82rem; }
   .layers button, .stage-panel .caption { font-size: .88rem; }
@@ -286,7 +323,8 @@ summary { cursor: pointer; color: var(--blue); font-weight: 600; }
   .nav-footer { flex-direction: column; text-align: left; gap: 1rem; }
 }
 @media (max-width: 389px) {
-  .outputs { font-size: .85rem; }
+  .output-group small { font-size: .77rem; }
+  .output-group a > span { font-size: .94rem; }
   .hero .subtitle { font-size: 1rem; }
   .stage-tools a, .regions button { font-size: .8rem; }
   .regions button { padding-inline: .4rem; }

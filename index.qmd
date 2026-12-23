@@ -12,7 +12,6 @@ include-after-body:
 ```{=html}
 <div class="home" role="main">
 <section class="hero" aria-labelledby="cities-as-inverted-watersheds">
-<div class="wrap">
 <div class="intro">
 <h1 id="cities-as-inverted-watersheds">Cities as Inverted Watersheds</h1>
 <p class="subtitle">Delineating cities in scale-space</p>
@@ -28,23 +27,29 @@ Where does one city end and the next begin? We trace the valleys between peaks o
 :::
 
 ```{=html}
+</div>
 <nav class="outputs" aria-label="Research outputs and update dates">
-  <div class="output-pair papers">
-    <a href="{{< var links.paper >}}"><span>Draft on SSRN</span><small>{{< var updated.draft >}}</small></a>
+<div class="wrap">
+  <div class="output-group">
+    <h2>Paper and slides</h2>
+    <a href="{{< var links.paper >}}">
+      <span>Draft on SSRN</span>
+      <small>First posted {{< var ssrn.posted >}}<br>Last revised {{< var ssrn.revised >}}</small>
+    </a>
     <a href="{{< var links.slides >}}"><span>Slides</span><small>{{< var updated.slides >}}</small></a>
   </div>
-  <h2>Map explorers</h2>
-  <div class="output-pair">
-    <a href="{{< var links.us >}}"><span>US subcentres<span class="visually-hidden"> map explorer</span></span><small>Updated {{< var updated.explorers.us >}}</small></a>
-    <a href="{{< var links.world >}}"><span>World cities<span class="visually-hidden"> map explorer</span></span><small>Updated {{< var updated.explorers.world >}}</small></a>
+  <div class="output-group">
+    <h2>Map explorers</h2>
+    <a href="{{< var links.us >}}"><span>US subcentres<span class="visually-hidden"> map explorer</span></span><small><span class="visually-hidden">Updated </span>{{< var updated.explorers.us >}}</small></a>
+    <a href="{{< var links.world >}}"><span>World cities<span class="visually-hidden"> map explorer</span></span><small><span class="visually-hidden">Updated </span>{{< var updated.explorers.world >}}</small></a>
   </div>
-  <h2>GIS files · GeoPackage</h2>
-  <div class="output-pair">
+  <div class="output-group">
+    <h2>GIS files · GeoPackage</h2>
     <a href="{{< var data.us >}}"><span>US subcentres<span class="visually-hidden"> GIS file on Dropbox</span></span><small><span class="visually-hidden">Updated </span>{{< var updated.gis.us >}} · {{< var size.us >}}</small></a>
     <a href="{{< var data.world >}}"><span>World cities<span class="visually-hidden"> GIS file on Dropbox</span></span><small><span class="visually-hidden">Updated </span>{{< var updated.gis.world >}} · {{< var size.world >}}</small></a>
   </div>
-</nav>
 </div>
+</nav>
 <div class="stage-panel" data-stage>
   <div class="stage-tools">
     <div class="regions" role="group" aria-label="Map area" hidden>
@@ -62,7 +67,6 @@ Where does one city end and the next begin? We trace the valleys between peaks o
     <button type="button" data-step="basins" aria-pressed="true"><span>3</span> Boundaries</button>
   </div>
   <p class="caption" aria-live="polite" aria-atomic="true">Blue lines separate subcentres in the New York region. Brighter areas have more shops and services.</p>
-</div>
 </div>
 </section>
 ```
