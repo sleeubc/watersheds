@@ -1,0 +1,152 @@
+---
+title: "Method"
+description: "How the watershed algorithm delineates cities and subcentres, and how the results compare with official boundaries."
+include-after-body:
+  - text: |
+      <script src="js/line-demo.js"></script>
+      <script src="js/scales.js"></script>
+---
+
+::: lead-in
+Cities and subcentres are mountains on a smoothed density surface. The method finds every mountain, and the exact line where each one ends, with a single parameter.
+:::
+
+## The problem with existing boundaries
+
+**Commuting flows** are the basis of most official definitions, such as Core-Based Statistical Areas (CBSAs) in the United States and Functional Urban Areas (FUAs) in the OECD. They follow economic theory, but they need detailed commuting data. Many countries, including China, India and Korea, have no official city boundaries of this kind, and no country has official boundaries for subcentres.
+
+**Density thresholds** are the usual alternative: smooth the density, pick a cutoff, and call every contiguous area above it a city. The trouble is the cutoff. Try to find all three clusters below with one threshold.
+
+```{=html}
+<div class="demo" data-demo="threshold">
+  <svg role="img" aria-label="A density curve with three peaks, A, B and C, and a horizontal threshold."></svg>
+  <div class="controls">
+    <div>
+      <label for="cut">Density threshold = <output for="cut"></output></label>
+      <input id="cut" type="range" min="5" max="95" value="25">
+      <div class="ends"><span>Low</span><span>High</span></div>
+    </div>
+  </div>
+  <p class="readout" aria-live="polite"></p>
+  <p class="note">Made-up data: 150 places along a line.</p>
+</div>
+```
+
+A threshold low enough to detect C joins A and B. One high enough to separate A and B misses C. The same thing happens between a city centre and its suburbs, and between large and small cities. Using different thresholds in different places solves it only by making the results hard to compare.
+
+## Inverting the surface
+
+A watershed is the area of land that drains to a common outlet, called a pour point. Turn a density surface upside down and every peak becomes a pour point, so the algorithm that maps river basins also maps cities.
+
+```{=html}
+<ol class="steps">
+  <li><img src="images/atl-places.webp" alt="Dots marking places in downtown Atlanta over a grid of cells." loading="lazy"><strong>Count</strong>Count places in cells of 100 by 100 metres. This panel zooms in on downtown Atlanta.</li>
+  <li><img src="images/atl-density.webp" alt="Smoothed density surface around Atlanta with two strong peaks." loading="lazy"><strong>Smooth</strong>Apply a Gaussian filter of width σ to get a density surface.</li>
+  <li><img src="images/atl-peaks.webp" alt="The inverted surface with a red dot on every pour point." loading="lazy"><strong>Invert and find pour points</strong>Flip the surface. Its local minima, in red, are the centres.</li>
+  <li><img src="images/atl-basins.webp" alt="Grey lines dividing the surface into one basin per pour point." loading="lazy"><strong>Trace the basins</strong>Each cell joins the pour point it drains to.</li>
+</ol>
+```
+
+Step 3 uses the D8 flow pointer, a standard tool in geographic information systems: water in each cell runs to the lowest of its eight neighbours. Once the surface is made, the centres and boundaries are unique. There is nothing left to adjust.
+
+## One parameter, many scales {#scale}
+
+The Gaussian filter weights a place that is *x* metres east and *y* metres north of a cell by
+
+```{=html}
+<div class="equation"><math display="block"><mi mathvariant="normal">G</mi><mo>(</mo><mi mathvariant="normal">x</mi><mo>,</mo><mi mathvariant="normal">y</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi mathvariant="normal">π</mi><msup><mi mathvariant="normal">σ</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.2em"/><mtext>exp</mtext><mo stretchy="false">[</mo><mo>−</mo><mo stretchy="false">(</mo><msup><mi mathvariant="normal">x</mi><mn>2</mn></msup><mo>+</mo><msup><mi mathvariant="normal">y</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mspace width="0.15em"/><mo>/</mo><mspace width="0.15em"/><mn>2</mn><msup><mi mathvariant="normal">σ</mi><mn>2</mn></msup><mo stretchy="false">]</mo></math></div>
+```
+
+A small σ shows subcentres and a large σ shows whole cities, just as leaves are visible up close and trees from further away. These are our boundaries around New York and Philadelphia at six values of σ.
+
+```{=html}
+<div class="scales" data-scales>
+  <div class="frame" role="img" aria-label="Boundaries and centres between Philadelphia and New York at the chosen value of sigma.">
+    <span class="place above" style="left:59%;top:36.6%">New York</span>
+    <span class="place right" style="left:9.8%;top:90%">Philadelphia</span>
+    <span class="place" style="left:27.4%;top:72.4%">Trenton</span>
+    <span class="place" style="left:77.5%;top:16.6%">Stamford</span>
+  </div>
+  <div class="bar">
+    <label for="scale-slider"><output for="scale-slider"></output></label>
+    <input id="scale-slider" type="range" min="0" max="5" step="1" value="1">
+    <div class="ends"><span>Subcentres</span><span>Cities</span></div>
+  </div>
+  <p class="note">Yellow dots are centres, with area proportional to the number of places in the basin. The <a href="{{< var links.us >}}">US map</a> has every value of σ from 0.1 to 50 km.</p>
+</div>
+```
+
+This is the idea of **scale space** from computer vision. Koenderink (1984) showed that if smoothing should only simplify an image, and should treat every location and direction alike, the filter has to be Gaussian. As σ grows, peaks merge, so a cluster at a large σ can be broken down into clusters at a smaller one. His result can be explored in an [online demo]({{< var links.demo >}}).
+
+![How the centres of New York merge as σ rises. Williamsburg and Bushwick join first, at about 0.9 km, and Newark joins last, at 4.7 km.](images/ny-merge-tree.webp){.column-page-inset-right fig-alt="Merge tree for sixteen subcentres in the New York area, from Midtown to Newark, with sigma from 0.8 to 4.7 km on the vertical axis."}
+
+## Why the edges follow commuting
+
+In a monocentric city model with several centres, people choose where to live and work and how much land to use. In equilibrium they commute towards higher density. The line that separates two labour markets is then the same line that separates two basins, so the watershed boundaries agree with those a commuting-flow method would draw, without the commuting data.
+
+## Choosing σ for cities {#benchmark}
+
+Nothing official says how large a subcentre should be, so we publish subcentres for many values of σ. Cities do have a benchmark. We choose the σ whose boundaries best match US CBSAs, measured by the city Jaccard index of de Bellefon et al. (2021): the overlap between matched pairs divided by the area covered by either set. It is 1 for a perfect match and 0 for none.
+
+![The match with CBSAs peaks at σ = 11.4 km by population and 11.0 km by land area.](images/jaccard.webp){fig-alt="City Jaccard index against sigma from 4 to 15 km, for population and for land area." width="85%"}
+
+We tuned a density-threshold method to the same target. It has two parameters to adjust and still matches less well.
+
+::: table-scroll
+| City Jaccard index | Watershed | Density threshold |
+|:--|--:|--:|
+| By population | **0.833** | 0.695 |
+| Parameters | σ = 11.4 km | σ = 2.7 km, 1.2 places per km² |
+| By land area | **0.469** | 0.137 |
+| Parameters | σ = 11.0 km | σ = 6.0 km, 0.4 places per km² |
+:::
+
+The land-area scores are lower because CBSAs follow county lines. The Riverside–San Bernardino area, for example, takes in much of the Mojave Desert.
+
+A single threshold overstates large cities and loses small ones. Among CBSAs with fewer than 3 million people, matched watershed cities track official populations with a slope of 1.06, against 0.86 for the threshold method, which misses many of them altogether.
+
+![Population of each matched cluster against the official population, for CBSAs under 3 million. Points at zero were not found.](images/fit-under-3m.webp){fig-alt="Two scatter plots of cluster population against CBSA population. The density-based panel has many points at zero and a slope of 0.86; the watershed panel has a slope of 1.06."}
+
+::::: {.pair .column-page-inset-right}
+![Watershed cities over the density of places.](images/us-watershed-method.webp){fig-alt="Map of the continental United States covered by watershed city boundaries." loading="lazy"}
+
+![The best density-threshold clusters by population, with CBSAs in red. New York and Philadelphia are joined.](images/us-density-method.webp){fig-alt="Map of the continental United States showing density-threshold clusters in colour and CBSA outlines in red." loading="lazy"}
+:::::
+
+## Cities worldwide {#world}
+
+For the world we use the population grids of the Global Human Settlement Layer, at about 100 metres, for 1975 to 2020. To limit distortion, the globe is split into 120 UTM zones, each delineated on its own projection and then merged. The best match with US CBSAs is at **σ = 9 km**, and we use that value for every country and year.
+
+[Working paper]{.tag}
+
+The main existing global dataset is the estimated Functional Urban Area (eFUA), which predicts commuting zones from travel times, population and income. It was designed to match OECD boundaries, and does so better by population. Our simpler method matches land area better, and does better on both measures in the United States.
+
+::: table-scroll
+| Official boundary | Method | By population | By land area |
+|:--|:--|--:|--:|
+| OECD FUAs | eFUA | **0.825** | 0.250 |
+| | Watershed, σ = 9 km | 0.762 | **0.384** |
+| US metropolitan areas | eFUA | 0.760 | 0.171 |
+| | Watershed, σ = 9 km | **0.834** | **0.479** |
+| US CBSAs | eFUA | 0.697 | 0.100 |
+| | Watershed, σ = 9 km | **0.825** | **0.463** |
+
+: City Jaccard index against official boundaries {tbl-colwidths="[30,30,20,20]"}
+:::
+
+## Data
+
+- **United States:** 4.6 million points of interest with visits in 2019, from SafeGraph. Farming, mining, utilities, manufacturing and company headquarters are left out, so the clusters are centres of consumption and services.
+- **World:** GHS-POP R2023A, from the European Commission's Joint Research Centre.
+
+The method works with points, polygons or grids, as long as they can be turned into a density surface.
+
+## References {.unnumbered}
+
+::: source
+de Bellefon, M.-P., P.-P. Combes, G. Duranton, L. Gobillon and C. Gorin (2021). Delineating urban areas using building density. *Journal of Urban Economics* 125, 103226.
+
+Koenderink, J. J. (1984). The structure of images. *Biological Cybernetics* 50, 363–370.
+
+Moreno-Monroy, A. I., M. Schiavina and P. Veneri (2021). Metropolitan areas in the world: Delineation and population trends. *Journal of Urban Economics* 125, 103242.
+:::

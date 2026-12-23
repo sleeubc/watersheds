@@ -1,0 +1,49 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+  resources:
+    - images/
+    - fonts/
+    - js/
+
+website:
+  title: "Cities as Inverted Watersheds"
+  description: "A method that delineates cities and subcentres as mountains on a smoothed density surface, with maps and data for the United States and the world, 1975 to 2020."
+  site-url: https://watersheds.sanghoon.ca
+  favicon: images/favicon.svg
+  image: images/ny-basins.webp
+  open-graph: true
+  twitter-card: true
+  search: false
+  navbar:
+    title: "Cities as Inverted Watersheds"
+    collapse-below: lg
+    right:
+      - text: Method
+        href: method.qmd
+      - text: Findings
+        href: findings.qmd
+      - text: Maps and data
+        href: maps.qmd
+      - text: Paper and slides
+        href: paper.qmd
+  page-footer:
+    left: |
+      [Sanghoon Lee]({{< var authors.sanghoon >}}), Sauder School of Business, University of British Columbia  
+      [Seung Hoon Lee]({{< var authors.seunghoon >}}), School of Economics, Yonsei University
+    right: |
+      [Paper]({{< var links.paper >}}) · [Slides]({{< var links.slides >}}) · [World map]({{< var links.world >}}) · [US map]({{< var links.us >}})
+
+format:
+  html:
+    theme: [default, styles/theme.scss] # variables
+    css: styles/site.css                # fonts, layout, components
+    toc: true
+    toc-title: On this page
+    toc-depth: 3
+    smooth-scroll: false
+    anchor-sections: true
+    link-external-newwindow: false
+    lang: en-CA

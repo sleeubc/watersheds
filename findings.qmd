@@ -1,0 +1,164 @@
+---
+title: "Findings"
+description: "What consistent city and subcentre boundaries show about incomes, business location, city sizes and urban growth."
+---
+
+::: lead-in
+With boundaries for subcentres, for small cities and for every country, familiar questions can be asked about places that had no data before.
+:::
+
+Numbers here follow our July 2026 slides, which update the US results in the October 2025 working paper. Results that appear only in the paper are marked [Working paper]{.tag}
+
+## United States
+
+### Income rises with city size, but not among small cities or within cities {#income}
+
+Average incomes are higher in larger cities. Official data stop at 10,000 residents, and say nothing about subcentres, so it has been hard to know whether the pattern holds further down. It does not. Among cities under 10,000 people, and among subcentres of the same city, a larger population goes with a *lower* average income.
+
+```{=html}
+<div class="plot" role="group" aria-label="Elasticity of average income with respect to population">
+<p class="title">Change in average income for a 1% larger population</p>
+<p class="sub">Percent. Bars show 95% confidence intervals, and are hidden by the dot when very narrow.</p>
+<div class="row"><div>Official CBSAs<br><span class="source">918 areas</span></div><div class="track" aria-hidden="true"><i class="zero" style="left:57.14%"></i><i class="ci" style="left:82.54%;width:4.34%"></i><i class="dot" style="left:84.71%"></i></div><div class="val">+0.077</div></div>
+<div class="row"><div>Watershed cities, 10,000 people or more<br><span class="source">1,270 cities</span></div><div class="track" aria-hidden="true"><i class="zero" style="left:57.14%"></i><i class="ci" style="left:82.43%;width:7.14%"></i><i class="dot" style="left:86.0%"></i></div><div class="val">+0.081</div></div>
+<div class="row"><div>Watershed cities, under 10,000 people<br><span class="source">723 cities</span></div><div class="track" aria-hidden="true"><i class="zero" style="left:57.14%"></i><i class="ci" style="left:20.37%;width:29.12%"></i><i class="dot" style="left:34.93%"></i></div><div class="val">−0.062</div></div>
+<div class="row"><div>Subcentres within the same city<br><span class="source">164,171 subcentres</span></div><div class="track" aria-hidden="true"><i class="zero" style="left:57.14%"></i><i class="ci" style="left:8.26%;width:1.26%"></i><i class="dot" style="left:8.89%"></i></div><div class="val">−0.135</div></div>
+<div class="row axis"><div></div><div class="track" aria-hidden="true"><span style="left:3.57%">−0.15</span><span class="thin" style="left:21.43%">−0.10</span><span style="left:39.29%">−0.05</span><span style="left:57.14%">0</span><span class="thin" style="left:75.0%">0.05</span><span style="left:92.86%">0.10</span></div><div></div></div>
+</div>
+```
+
+::: source
+Average income is built from census block groups by areal interpolation. Regressions are weighted by population; the subcentre regression includes city fixed effects.
+:::
+
+<details><summary>Every city, plotted</summary>
+
+![Average income against population for all watershed cities. The dashed line marks 10,000 people.](images/income-by-size.webp){fig-alt="Scatter plot of average income against cluster population, with a fitted curve that is flat below 10,000 people and rises above it." width="75%"}
+
+</details>
+
+### Businesses that need land sit in small centres {#central-place}
+
+Central place theory predicts that services with a wide market area, such as car dealers or funeral homes, locate in large centres. Many do the opposite. Automobile dealers, general merchandise stores and death care services all rank in the bottom 15 of 50 business types, among subcentres and among cities. They need a lot of land, which the theory leaves out and which is cheaper in small centres.
+
+Subcentres are also not simply cities in miniature. Drinking places rank second among subcentres and only fifteenth among cities, while restaurants rank about the same in both.
+
+```{=html}
+<div class="plot" role="group" aria-label="Rank of business types by average cluster size">
+<p class="title">Rank of business types by the average size of the cluster they are in</p>
+<p class="sub">Nine of 50 types. Rank 1 is found in the largest clusters, rank 50 in the smallest.</p>
+<div class="key"><span><i></i>Among subcentres</span><span><i class="city"></i>Among cities</span></div>
+<div class="row"><div>Jewellery, luggage and leather goods</div><div class="track" aria-hidden="true"><i class="ci" style="left:0.0%;width:2.04%;background:#9fb0be"></i><i class="dot" style="left:0.0%"></i><i class="dot city" style="left:2.04%"></i></div><div class="val"><span class="visually-hidden">Subcentres </span>1<span class="visually-hidden">, cities</span> / 2</div></div>
+<div class="row"><div>Drinking places</div><div class="track" aria-hidden="true"><i class="ci" style="left:2.04%;width:26.53%;background:#9fb0be"></i><i class="dot" style="left:2.04%"></i><i class="dot city" style="left:28.57%"></i></div><div class="val"><span class="visually-hidden">Subcentres </span>2<span class="visually-hidden">, cities</span> / 15</div></div>
+<div class="row"><div>Restaurants</div><div class="track" aria-hidden="true"><i class="ci" style="left:18.37%;width:2.04%;background:#9fb0be"></i><i class="dot" style="left:18.37%"></i><i class="dot city" style="left:20.41%"></i></div><div class="val"><span class="visually-hidden">Subcentres </span>10<span class="visually-hidden">, cities</span> / 11</div></div>
+<div class="row"><div>Hotels and other accommodation</div><div class="track" aria-hidden="true"><i class="ci" style="left:30.61%;width:61.23%;background:#9fb0be"></i><i class="dot" style="left:30.61%"></i><i class="dot city" style="left:91.84%"></i></div><div class="val"><span class="visually-hidden">Subcentres </span>16<span class="visually-hidden">, cities</span> / 46</div></div>
+<div class="row"><div>Dentists</div><div class="track" aria-hidden="true"><i class="ci" style="left:16.33%;width:30.61%;background:#9fb0be"></i><i class="dot" style="left:46.94%"></i><i class="dot city" style="left:16.33%"></i></div><div class="val"><span class="visually-hidden">Subcentres </span>24<span class="visually-hidden">, cities</span> / 9</div></div>
+<div class="row"><div>Child day care</div><div class="track" aria-hidden="true"><i class="ci" style="left:38.78%;width:24.49%;background:#9fb0be"></i><i class="dot" style="left:63.27%"></i><i class="dot city" style="left:38.78%"></i></div><div class="val"><span class="visually-hidden">Subcentres </span>32<span class="visually-hidden">, cities</span> / 20</div></div>
+<div class="row"><div>Automobile dealers</div><div class="track" aria-hidden="true"><i class="ci" style="left:73.47%;width:6.12%;background:#9fb0be"></i><i class="dot" style="left:79.59%"></i><i class="dot city" style="left:73.47%"></i></div><div class="val"><span class="visually-hidden">Subcentres </span>40<span class="visually-hidden">, cities</span> / 37</div></div>
+<div class="row"><div>General merchandise and warehouse clubs</div><div class="track" aria-hidden="true"><i class="ci" style="left:91.84%;width:2.04%;background:#9fb0be"></i><i class="dot" style="left:91.84%"></i><i class="dot city" style="left:93.88%"></i></div><div class="val"><span class="visually-hidden">Subcentres </span>46<span class="visually-hidden">, cities</span> / 47</div></div>
+<div class="row"><div>Death care services</div><div class="track" aria-hidden="true"><i class="ci" style="left:100.0%;width:0.0%;background:#9fb0be"></i><i class="dot" style="left:100.0%"></i><i class="dot city" style="left:100.0%"></i></div><div class="val"><span class="visually-hidden">Subcentres </span>50<span class="visually-hidden">, cities</span> / 50</div></div>
+<div class="row axis"><div></div><div class="track" aria-hidden="true"><span class="start" style="left:0">1, largest</span><span class="end" style="left:100%">50, smallest</span></div><div></div></div>
+</div>
+```
+
+<details><summary>All 50 business types</summary>
+
+![Four-digit NAICS industries with more than 20,000 places, ranked by average cluster size among subcentres (left) and cities (right).](images/business-types.webp){fig-alt="Slope chart linking the rank of 50 business types among subcentres to their rank among cities."}
+
+</details>
+
+### Zipf's law fails once every city is counted {#zipf}
+
+Zipf's law says that a city's size is inversely proportional to its rank, which makes the slope of log rank on log population equal to −1. The slope is about −0.8 for the 627 cities in our narrowest sample, −0.7 for the 1,270 with at least 10,000 people, and −0.4 for all 1,993. City sizes have a single peak, closer to a lognormal distribution than to the Pareto distribution behind Zipf's law.
+
+::::: pair
+![Rank against size for all watershed cities, with the fitted line.](images/us-rank-size.webp){fig-alt="Log rank against log size. The points curve well away from the straight fitted line."}
+
+![The distribution of city populations, on a log scale.](images/us-size-distribution.webp){fig-alt="A single-peaked, roughly bell-shaped density of log city population."}
+:::::
+
+## The world, 1975 to 2020
+
+### The number of cities barely changed; the cities grew {#growth}
+
+There were 35,584 cities in 1975 and 36,653 in 2020. Over the same years the median city grew by half and the largest passed 40 million people. The world urbanized through the expansion of existing cities, not the creation of new ones.
+
+::: table-scroll
+| Year | Cities | First quartile | Median | Third quartile | Largest |
+|:--|--:|--:|--:|--:|--:|
+| 1975 | 35,584 | 1,869 | 13,543 | 70,520 | 27,614,044 |
+| 2000 | 36,628 | 2,291 | 18,159 | 98,046 | 34,193,148 |
+| 2020 | 36,653 | 2,561 | 20,706 | 119,018 | 40,100,568 |
+
+: Number of cities and city population
+:::
+
+![City sizes in 1975 and 2020, on a log scale. As in the United States, the distribution is close to lognormal.](images/world-size-distribution.webp){fig-alt="Histogram of city populations in 1975 and 2020. Both have one peak, and the 2020 distribution is shifted to the right."}
+
+### The median person's city more than doubled {#median}
+
+The share of people living in urban areas depends on what counts as urban. We propose a measure that does not: line up everyone in the world by the population of their city, and look at the person in the middle. In 1975 that person lived in a city of 0.66 million. By 2020 it was 1.42 million.
+
+![Population of the city where the world's median person lives.](images/median-city.webp){fig-alt="Line chart rising steadily from 0.66 million in 1975 to 1.42 million in 2020." width="85%"}
+
+The increase was fastest in Asia and slowest in Europe. In Korea the median resident's city went from 1.97 million to 26.5 million people, as the Seoul area expanded. Among countries with more than 5 million people in 1975, Great Britain was the only one with a decline, of less than half a percent.
+
+![The median resident's city by country, 1975 against 2020, on log scales. Countries above the dashed line saw an increase.](images/median-city-by-country.webp){fig-alt="Scatter plot of median resident city size in 1975 and 2020 by country, coloured by continent. Nearly all countries are above the 45-degree line."}
+
+::: source
+Countries with more than 5 million people in 1975. Myanmar and Nepal are excluded because of problems in the 1975 population grids.
+:::
+
+[Working paper]{.tag}
+
+The gains were larger for people in larger cities. At the 10th percentile the city grew from 80,000 to 160,000 people, and at the 90th from 4.3 to 11.7 million. Growth slowed again for people in the very largest cities.
+
+![Average annual growth in city size from 1975 to 2020, by percentile of the world population.](images/growth-by-quantile.webp){fig-alt="Bar chart of annual growth by population quantile, rising from about 1.4 percent to 2.5 percent near the 90th percentile and then falling." width="85%"}
+
+### Large cities grew at similar rates, small ones faster {#gibrat}
+
+Gibrat's law says that growth does not depend on size. It roughly holds for the three groups of cities above 100,000 people, which had 88% of the world's population in 1975 and each grew by about 84%. It fails at the bottom, where smaller cities grew much faster. Eeckhout (2004) found a similar pattern for US cities.
+
+```{=html}
+<div class="table-scroll"><table class="table transition"><caption>Share of cities in each 1975 size group by their 2020 size group</caption>
+<thead><tr><th scope="col">Size in 1975</th><th scope="col">Under 10K</th><th scope="col">10K to 100K</th><th scope="col">100K to 1M</th><th scope="col">1M to 10M</th><th scope="col">Over 10M</th><th scope="col">Merged</th><th scope="col" class="gap">World population, 1975</th><th scope="col">Average growth</th></tr></thead>
+<tbody>
+<tr><th scope="row">Under 10K</th><td class="c dark" style="--v:71.32">71%</td><td class="c" style="--v:17.19">17%</td><td class="c" style="--v:0.66"><1%</td><td class="c" style="--v:0.01"><1%</td><td class="c" style="--v:0"></td><td class="c" style="--v:10.82">11%</td><td class=gap>1%</td><td>365%</td></tr>
+<tr><th scope="row">10K to 100K</th><td class="c" style="--v:2.12">2%</td><td class="c dark" style="--v:65.17">65%</td><td class="c" style="--v:23.51">24%</td><td class="c" style="--v:0.1"><1%</td><td class="c" style="--v:0"></td><td class="c" style="--v:9.11">9%</td><td class=gap>11%</td><td>111%</td></tr>
+<tr><th scope="row">100K to 1M</th><td class="c" style="--v:0.02"><1%</td><td class="c" style="--v:3.71">4%</td><td class="c dark" style="--v:75.12">75%</td><td class="c" style="--v:13.82">14%</td><td class="c" style="--v:0.03"><1%</td><td class="c" style="--v:7.31">7%</td><td class=gap>48%</td><td>84%</td></tr>
+<tr><th scope="row">1M to 10M</th><td class="c" style="--v:0"></td><td class="c" style="--v:0.28"><1%</td><td class="c" style="--v:7.21">7%</td><td class="c dark" style="--v:85.02">85%</td><td class="c" style="--v:4.85">5%</td><td class="c" style="--v:2.64">3%</td><td class=gap>35%</td><td>84%</td></tr>
+<tr><th scope="row">Over 10M</th><td class="c" style="--v:0"></td><td class="c" style="--v:0"></td><td class="c" style="--v:0"></td><td class="c" style="--v:0"></td><td class="c dark" style="--v:100.0">100%</td><td class="c" style="--v:0"></td><td class=gap>4%</td><td>84%</td></tr>
+</tbody></table></div>
+```
+
+::: source
+Rows are 1975 size groups; shaded cells show where their cities were in 2020. Merged cities count as −100% growth. World population is the share living in each group in 1975.
+:::
+
+### The largest city gained share in three countries out of four {#primacy}
+
+[Working paper]{.tag}
+
+Of 88 countries with more than 5 million people in 1975, 66 had a larger share of their population in the largest city by 2020. The biggest gains were in Malaysia (9% to 34%), Thailand (11% to 29%), Korea (34% to 51%) and Cambodia (16% to 33%). The biggest declines were in Venezuela (26% to 17%), Iraq (24% to 18%) and Mexico (21% to 15%).
+
+![Share of national population in the largest city, 1975 against 2020.](images/largest-city-share.webp){fig-alt="Scatter plot of the largest city's population share in 1975 and 2020 by country, coloured by continent. Most countries are above the 45-degree line."}
+
+Countries also differ in how far the largest city stands above the rest. In Korea and France it dwarfs the second. In China and the United States, sizes fall off gradually.
+
+<details><summary>The ten largest cities in 28 countries</summary>
+
+![City size relative to the largest city, for countries with more than 50 million people in 2020. The red line is the prediction of Zipf's law.](images/relative-size.webp){fig-alt="Small bar charts, one per country, of the ten largest cities relative to the largest."}
+
+</details>
+
+### Zipf's law fails worldwide too {#zipf-world}
+
+[Working paper]{.tag}
+
+Across all cities in the world in 2020 the rank–size slope is −0.33, far from −1. It rises steadily with the minimum size of city included, and comes close to −1 only when cities under about 100,000 people are dropped.
+
+## References {.unnumbered}
+
+::: source
+Eeckhout, J. (2004). Gibrat's law for (all) cities. *American Economic Review* 94 (5), 1429–1451.
+:::

@@ -1,0 +1,44 @@
+---
+title: "Paper and slides"
+description: "The working paper, the latest slides and how to cite them."
+toc: false
+---
+
+::: actions
+[Read the paper on SSRN]({{< var links.paper >}}){.button .button-solid} [Open the slides]({{< var links.slides >}}){.button}
+:::
+
+The working paper is dated October 15, 2025. The slides, from July 2026, are more recent: they update the US estimates and the comparison with the density-threshold method. The paper has results that the slides leave out, including the comparison with the global eFUA boundaries and the population share of each country's largest city.
+
+## Abstract
+
+{{< include _abstract.md >}}
+
+::: source
+**Keywords:** city delineation, watershed segmentation, consumption clusters, subcenters, city size distribution, Zipf's law, urban wage premium, central place theory
+
+**JEL classification:** R12, R14, E21
+:::
+
+## How to cite {#cite}
+
+::: cite
+Lee, Sanghoon, and Seung Hoon Lee. 2025. "Cities as Inverted Watersheds." Working paper, October 15. <https://ssrn.com/abstract=4638095>.
+:::
+
+```bibtex
+@unpublished{LeeLee2025watersheds,
+  author = {Lee, Sanghoon and Lee, Seung Hoon},
+  title  = {Cities as Inverted Watersheds},
+  year   = {2025},
+  month  = oct,
+  note   = {Working paper, SSRN 4638095},
+  url    = {https://ssrn.com/abstract=4638095}
+}
+```
+
+## Authors
+
+[**Sanghoon Lee**]({{< var authors.sanghoon >}}), Sauder School of Business, University of British Columbia. Email: [sanghoon.lee@sauder.ubc.ca](mailto:sanghoon.lee@sauder.ubc.ca)
+
+[**Seung Hoon Lee**]({{< var authors.seunghoon >}}), School of Economics, Yonsei University.

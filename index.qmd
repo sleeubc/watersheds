@@ -1,0 +1,162 @@
+---
+pagetitle: "Cities as Inverted Watersheds"
+page-layout: custom
+toc: false
+include-after-body:
+  - text: |
+      <script src="js/stage.js"></script>
+      <script src="js/line-demo.js"></script>
+---
+
+```{=html}
+<section class="hero" data-stage>
+<div class="stage" role="img" aria-label="The New York region: places, their smoothed density, and the subcentre boundaries drawn from it."></div>
+<div class="wrap">
+```
+
+# Cities as Inverted Watersheds {.unlisted .unnumbered}
+
+::: subtitle
+Delineating cities in scale-space
+:::
+
+::: pitch
+A city is a mountain of activity. Turn the density surface upside down, and the watershed algorithm that maps river basins finds its centre and draws its edge.
+:::
+
+::: authors
+[Sanghoon Lee]({{< var authors.sanghoon >}}), UBC Sauder, and [Seung Hoon Lee]({{< var authors.seunghoon >}}), Yonsei Economics
+:::
+
+::: actions
+[Read the paper]({{< var links.paper >}}){.button .button-solid} [World map]({{< var links.world >}}){.button} [US map]({{< var links.us >}}){.button} [Slides]({{< var links.slides >}}){.button}
+:::
+
+```{=html}
+<div class="stage-panel">
+  <div class="switch" role="group" aria-label="Area">
+    <button type="button" data-area="ny" aria-pressed="true">New York</button>
+    <button type="button" data-area="us" aria-pressed="false">United States</button>
+  </div>
+  <div class="switch" role="group" aria-label="Step of the method">
+    <button type="button" data-step="places" aria-pressed="false">Places</button>
+    <button type="button" data-step="density" aria-pressed="false">Smooth</button>
+    <button type="button" data-step="basins" aria-pressed="true">Draw basins</button>
+  </div>
+  <p class="caption" aria-live="polite">With a small σ, every peak and its basin is a subcentre.</p>
+</div>
+</div>
+</section>
+```
+
+::::: band
+:::: {.wrap .idea .on-light}
+::: {}
+## Turn the surface over
+
+Count the shops, restaurants and services in every small cell of a map, smooth the counts, and a city looks like a mountain range. The hard part is saying where one mountain stops and the next begins.
+
+Inverted, each mountain becomes a basin. A drop of water placed anywhere runs down to one lowest point, and all the places that drain to the same point form one city.
+
+The only choice is how much to smooth. A little smoothing keeps the subcentres inside a city apart. More smoothing merges them into the city itself.
+
+[How the method works](method.qmd)
+:::
+
+```{=html}
+<div class="demo" data-demo="watershed">
+  <svg role="img" aria-label="A density curve along a line, divided into one coloured basin per peak."></svg>
+  <div class="controls">
+    <div>
+      <label for="sigma">Smoothing, σ = <output for="sigma"></output></label>
+      <input id="sigma" type="range" min="0" max="100" value="46">
+      <div class="ends"><span>Subcentres</span><span>Cities</span></div>
+    </div>
+    <div class="switch" role="group" aria-label="Surface">
+      <button type="button" data-flip="0" aria-pressed="true">Density</button>
+      <button type="button" data-flip="1" aria-pressed="false">Inverted</button>
+    </div>
+  </div>
+  <p class="readout" aria-live="polite"></p>
+  <p class="note">Made-up data: 150 places along a line. Yellow dots are centres; blue lines are boundaries.</p>
+</div>
+```
+::::
+:::::
+
+::::: {.band .wash}
+:::: wrap
+## What the new boundaries show
+
+The same definition of a city, applied to every country and to places too small for official statistics, makes new comparisons possible.
+
+```{=html}
+<ul class="facts">
+<li><div class="figure-number">0.66M to 1.42M</div><p>The population of the city where the median person in the world lived, in 1975 and in 2020.</p></li>
+<li><div class="figure-number">36,653 cities</div><p>The number of cities worldwide in 2020, almost the same as the 35,584 in 1975. The world urbanized because existing cities grew.</p></li>
+<li><div class="figure-number">+0.08, then −0.06</div><p>The elasticity of average income with respect to population in US cities above and below 10,000 people. Big cities have an income premium; very small ones do not.</p></li>
+<li><div class="figure-number">0.83 against 0.70</div><p>Overlap with official US metropolitan areas by population, where 1 is a perfect match, for our method and for a density threshold tuned to the same target.</p></li>
+</ul>
+```
+
+[All findings, with figures](findings.qmd)
+::::
+:::::
+
+::::: {.band .night}
+:::: wrap
+## Explore the maps
+
+```{=html}
+<div class="map-cards">
+```
+
+::: map-card
+![](images/world-map.webp){fig-alt="City boundaries and centres in China, Korea and Japan in 2020."}
+
+::: body
+### [Every city in the world]({{< var links.world >}}) {.unlisted}
+
+City boundaries for six years from 1975 to 2020, with official definitions to compare against.
+:::
+:::
+
+::: map-card
+![](images/us-basins.webp){fig-alt="City boundaries across the continental United States over smoothed density."}
+
+::: body
+### [Subcentres and cities in the United States]({{< var links.us >}}) {.unlisted}
+
+Move σ from 0.1 to 50 km and watch subcentres merge into cities.
+:::
+:::
+
+```{=html}
+</div>
+```
+
+There are also [maps of six Canadian cities](maps.qmd#canadian-cities) and [boundary files to download](maps.qmd#data).
+::::
+:::::
+
+::::: band
+:::: {.wrap .paper-row}
+::: {}
+## The paper
+
+{{< include _abstract.md >}}
+:::
+
+::: links
+### Read more {.unlisted}
+
+[Paper on SSRN]({{< var links.paper >}})
+
+[Slides, July 2026]({{< var links.slides >}})
+
+[How to cite](paper.qmd#cite)
+
+[Boundary files](maps.qmd#data)
+:::
+::::
+:::::

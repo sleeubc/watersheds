@@ -1,0 +1,17 @@
+# Every address the site links to more than once. Change it here only.
+links:
+  paper: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4638095
+  slides: https://sleeubc.github.io/watersheds
+  # The world map moves to world.sanghoon.ca when this site takes over watersheds.sanghoon.ca.
+  world: https://world.sanghoon.ca
+  us: https://subcentres.sanghoon.ca
+  demo: https://koenderink.streamlit.app
+  canada: https://sleeubc.github.io/watersheds/maps
+
+data:
+  us: https://www.dropbox.com/scl/fi/69faicj1pwjeq1gcbokq0/subcentres_v0.2.gpkg.zip?rlkey=9kbylswly3049rlk5lrb21cv5&dl=0
+  world: https://www.dropbox.com/scl/fi/qbxcsus4xnoamw7zjlf6s/global_cities_v0.1.gpkg?rlkey=wxxx8lnolpvg4fg5ah4rh5jmr&dl=0
+
+authors:
+  sanghoon: https://blogs.ubc.ca/sanghoonlee/
+  seunghoon: https://sites.google.com/view/seunghoon/home

@@ -1,2 +1,11 @@
 .DS_Store
 .vdoc*
+
+# Quarto build output
+/_site/
+/.quarto/
+
+# Local copy of the paper, for reference only (never publish from here)
+/_paper/
+
+**/*.quarto_ipynb

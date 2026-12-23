@@ -1,0 +1,29 @@
+/*-- scss:defaults --*/
+$ink: #101a23;
+$muted: #52616e;
+$rule: #d7dee4;
+$wash: #f2f5f7;
+$night: #000;
+$line: #4a90c8;   // basin boundaries, as on the maps
+$peak: #fbbc13;   // centres, as on the maps
+$blue: #1d6299;
+
+$body-color: $ink;
+$link-color: $blue;
+$primary: $blue;
+$font-family-sans-serif: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-size-root: 18px;
+$line-height-base: 1.6;
+$headings-font-family: "Source Serif 4", Georgia, serif;
+$headings-font-weight: 600;
+$headings-color: $ink;
+$h1-font-size: 2.5rem;
+$h2-font-size: 1.75rem;
+$h3-font-size: 1.28rem;
+$navbar-bg: $night;
+$navbar-fg: #c9d5de;
+$navbar-hl: #fff;
+$footer-bg: $night;
+$footer-fg: #c9d5de;
+$toc-color: $blue;
+$grid-body-width: 760px;
