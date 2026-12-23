@@ -21,15 +21,19 @@ document.querySelectorAll("[data-scales]").forEach((root) => {
     const i = +input.value;
     const [s, n] = scales[i];
     const im = image(i);
+    im.loading = "eager";
     const swap = () => {
       if (+input.value === i) frame.querySelectorAll("img").forEach((x) => x.classList.toggle("on", x === im));
     };
     im.complete ? swap() : im.addEventListener("load", swap, { once: true });
-    const label = `σ = ${(s / 10).toFixed(1)} km: ${n.toLocaleString("en-CA")} centres in view`;
+    const label = `σ = ${(s / 10).toFixed(1)} km · ${n.toLocaleString("en-CA")} centres in view`;
     out.textContent = label;
     input.setAttribute("aria-valuetext", label);
   };
+  input.hidden = false;
+  root.querySelector(".ends").hidden = false;
   input.addEventListener("input", show);
   input.addEventListener("pointerenter", () => scales.forEach((_, i) => image(i)), { once: true });
-  show();
+  if (+input.value !== 1) show();
+  else input.setAttribute("aria-valuetext", out.textContent);
 });

@@ -4,10 +4,10 @@ description: "What consistent city and subcentre boundaries show about incomes, 
 ---
 
 ::: lead-in
-With boundaries for subcentres, for small cities and for every country, familiar questions can be asked about places that had no data before.
+Explore how [income varies with city size](#income) in the United States and how [cities grew worldwide](#growth) from 1975 to 2020.
 :::
 
-Numbers here follow our July 2026 slides, which update the US results in the October 2025 working paper. Results that appear only in the paper are marked [Working paper]{.tag}
+Numbers here follow our [July 2026 slides]({{< var links.slides >}}), which update the US results in the [October 2025 working paper]({{< var links.paper >}}). We mark results found only in the paper with the [Working paper]{.tag} label.
 
 ## United States
 
@@ -83,7 +83,7 @@ Zipf's law says that a city's size is inversely proportional to its rank, which 
 
 There were 35,584 cities in 1975 and 36,653 in 2020. Over the same years the median city grew by half and the largest passed 40 million people. The world urbanized through the expansion of existing cities, not the creation of new ones.
 
-::: table-scroll
+::: {.table-scroll tabindex="0" role="region" aria-label="City populations by year"}
 | Year | Cities | First quartile | Median | Third quartile | Largest |
 |:--|--:|--:|--:|--:|--:|
 | 1975 | 35,584 | 1,869 | 13,543 | 70,520 | 27,614,044 |
@@ -120,7 +120,7 @@ The gains were larger for people in larger cities. At the 10th percentile the ci
 Gibrat's law says that growth does not depend on size. It roughly holds for the three groups of cities above 100,000 people, which had 88% of the world's population in 1975 and each grew by about 84%. It fails at the bottom, where smaller cities grew much faster. Eeckhout (2004) found a similar pattern for US cities.
 
 ```{=html}
-<div class="table-scroll"><table class="table transition"><caption>Share of cities in each 1975 size group by their 2020 size group</caption>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Changes in city size from 1975 to 2020"><table class="table transition"><caption>Share of cities in each 1975 size group by their 2020 size group</caption>
 <thead><tr><th scope="col">Size in 1975</th><th scope="col">Under 10K</th><th scope="col">10K to 100K</th><th scope="col">100K to 1M</th><th scope="col">1M to 10M</th><th scope="col">Over 10M</th><th scope="col">Merged</th><th scope="col" class="gap">World population, 1975</th><th scope="col">Average growth</th></tr></thead>
 <tbody>
 <tr><th scope="row">Under 10K</th><td class="c dark" style="--v:71.32">71%</td><td class="c" style="--v:17.19">17%</td><td class="c" style="--v:0.66"><1%</td><td class="c" style="--v:0.01"><1%</td><td class="c" style="--v:0"></td><td class="c" style="--v:10.82">11%</td><td class=gap>1%</td><td>365%</td></tr>

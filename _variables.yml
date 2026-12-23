@@ -2,7 +2,6 @@
 links:
   paper: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4638095
   slides: https://sleeubc.github.io/watersheds
-  # The world map moves to world.sanghoon.ca when this site takes over watersheds.sanghoon.ca.
   world: https://world.sanghoon.ca
   us: https://subcentres.sanghoon.ca
   demo: https://koenderink.streamlit.app
@@ -15,3 +14,18 @@ data:
 authors:
   sanghoon: https://blogs.ubc.ca/sanghoonlee/
   seunghoon: https://sites.google.com/view/seunghoon/home
+
+# Update these dates when an output changes, independently of site builds.
+updated:
+  draft: "15 Oct 2025"       # Date on the SSRN draft
+  slides: "17 Jul 2026"      # Published slide deck on GitHub Pages
+  explorers:                 # Last modification of the live app builds (UTC)
+    us: "28 Aug 2026"
+    world: "13 Nov 2026"
+  gis:                       # Dropbox file modification dates (UTC)
+    us: "14 Mar 2026"
+    world: "22 Oct 2025"
+
+size:
+  us: "3.5 GB"
+  world: "185 MB"

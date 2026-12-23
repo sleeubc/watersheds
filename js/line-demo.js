@@ -7,7 +7,8 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Places: evenly spaced quantiles of six small clusters, so the picture never changes between visits.
-  const clusters = [[0.21, 12, 1.6], [0.23, 20, 2.0], [0.19, 33, 1.9], [0.19, 40, 2.1], [0.10, 70, 2.2], [0.08, 79, 2.6]];
+  // Each group is [number of places, mean, standard deviation]. Counts sum to 150.
+  const clusters = [[32, 12, 1.6], [34, 20, 2.0], [29, 33, 1.9], [28, 40, 2.1], [15, 70, 2.2], [12, 79, 2.6]];
   const erf = (x) => {
     const t = 1 / (1 + 0.3275911 * Math.abs(x));
     const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
@@ -18,8 +19,7 @@
     for (let i = 0; i < 40; i++) { const m = (a + b) / 2; 0.5 * (1 + erf(m / Math.SQRT2)) < p ? (a = m) : (b = m); }
     return (a + b) / 2;
   };
-  const places = clusters.flatMap(([w, m, s]) => {
-    const n = Math.round(w * 150);
+  const places = clusters.flatMap(([n, m, s]) => {
     return Array.from({ length: n }, (_, i) => m + s * quantile((i + 0.5) / n));
   });
 
@@ -60,11 +60,16 @@
     const readout = root.querySelector(".readout");
     let flip = 0; // 0 = density surface, 1 = inverted
     let drops = [];
+    let sigma, g;
 
     const draw = () => {
       svg.replaceChildren();
       const s = mode === "threshold" ? 4.2 : +(1.2 * (17 / 1.2) ** (input.value / 100)).toFixed(1);
-      const g = surface(s);
+      // Moving the threshold or inverting a curve leaves the density unchanged.
+      if (s !== sigma) {
+        sigma = s;
+        g = surface(s);
+      }
       const py = (v) => { const up = BASE - v * (BASE - TOP); return up + flip * (TOP + BASE - 2 * up); };
       const curve = (a, b) => { let d = ""; for (let i = a; i <= b; i++) d += `${d ? "L" : "M"}${px(i).toFixed(1)},${py(g[i]).toFixed(1)}`; return d; };
       const { peaks, edges } = features(g);
@@ -79,12 +84,13 @@
         drops.forEach((i) => el("circle", { cx: px(i), cy: py(g[Math.round(i)]) - 5, r: 3.6, fill: "#1d6299" }, svg));
         peaks.forEach((i) => el("circle", { cx: px(i), cy: py(g[i]), r: 7, fill: "#fbbc13", stroke: "#101a23", "stroke-width": 1.5 }, svg));
         el("text", { x: W - R, y: 16, "text-anchor": "end", "font-size": 15 }, svg).textContent = flip > 0.5 ? "Inverted density" : "Density";
-        out.textContent = s.toFixed(1);
+        if (out.textContent !== s.toFixed(1)) out.textContent = s.toFixed(1);
         input.setAttribute("aria-valuetext", `sigma ${s.toFixed(1)}, ${plural(peaks.length, "centre")}`);
-        readout.textContent = peaks.length === 1
-          ? "One centre is left: everything along the line belongs to a single city."
+        const message = peaks.length === 1
+          ? "One centre remains. Every place on the line belongs to a single city."
           : `${plural(peaks.length, "centre")}, each with its own ${flip > 0.5 ? "basin" : "mountain"}. ` +
             (peaks.length > 3 ? "Raise σ and neighbouring peaks merge." : "Lower σ and the subcentres inside each one reappear.");
+        if (readout.textContent !== message) readout.textContent = message;
       } else {
         const t = input.value / 100;
         const runs = [];
@@ -145,5 +151,6 @@
       animate(+b.dataset.flip);
     }));
     draw();
+    root.hidden = false;
   });
 })();

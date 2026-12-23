@@ -1,59 +1,51 @@
-// Home page hero: three steps of the method at two scales.
+// Keep the first map visible and load other layers only when requested.
 (() => {
   const root = document.querySelector("[data-stage]");
   if (!root) return;
   const stage = root.querySelector(".stage");
   const caption = root.querySelector(".caption");
-  const steps = ["places", "density", "basins"];
-  const text = {
-    places: "Each point of light is a cell with shops, restaurants or services: 4.6 million places across the United States.",
-    density: "A Gaussian filter smooths the counts. Its width, σ, is the only parameter in the method.",
-    basins: { ny: "With a small σ, every peak and its basin is a subcentre.", us: "With a large σ, every peak and its basin is a city." },
-  };
-  const state = { area: "ny", step: "basins" };
-  let timer;
-
-  const image = (area, step) => {
-    const id = `${area}-${step}`;
-    let im = stage.querySelector(`[data-id="${id}"]`);
-    if (!im) {
-      im = new Image();
-      im.alt = "";
-      im.dataset.id = id;
-      im.src = `images/${id}.webp`;
-      stage.append(im);
+  const regions = { ny: "New York region", us: "Continental United States" };
+  const captions = {
+    places: "Each light marks a cell with shops or services. The US data cover 4.6 million places.",
+    density: "We smooth the counts in nearby cells. The brighter the area, the higher the density of places.",
+    basins: {
+      ny: caption.textContent,
+      us: "More smoothing merges nearby peaks. Blue lines now separate cities across the continental US."
     }
-    return im;
   };
-  const show = () => {
-    const im = image(state.area, state.step);
-    const swap = () => {
-      if (im.dataset.id !== `${state.area}-${state.step}`) return;
-      stage.querySelectorAll("img").forEach((x) => x.classList.toggle("on", x === im));
-    };
-    im.complete ? requestAnimationFrame(swap) : im.addEventListener("load", swap, { once: true });
-    root.querySelectorAll("[data-step]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.step === state.step));
-    root.querySelectorAll("[data-area]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.area === state.area));
-    const t = text[state.step];
-    caption.textContent = typeof t === "string" ? t : t[state.area];
+  let area = "ny", step = "basins";
+  const show = async () => {
+    const id = `${area}-${step}`;
+    let image = stage.querySelector(`[data-id="${id}"]`);
+    if (!image) {
+      image = new Image();
+      image.alt = "";
+      image.dataset.id = id;
+      image.src = `images/${id}.webp`;
+      stage.append(image);
+    }
+    try {
+      await image.decode();
+    } catch {
+      image.remove();
+      if (id === `${area}-${step}`) caption.textContent = "Map unavailable. Choose a layer to try again.";
+      return;
+    }
+    if (id !== `${area}-${step}`) return;
+    stage.querySelectorAll("img").forEach(im => im.classList.toggle("on", im === image));
+    const text = step === "basins" ? captions.basins[area] : captions[step];
+    stage.setAttribute("aria-label", `${regions[area]}. ${text}`);
+    caption.textContent = text;
   };
-  const play = (from) => {
-    clearTimeout(timer);
-    state.step = steps[from];
-    show();
-    if (from < 2) timer = setTimeout(() => play(from + 1), 2200);
-  };
-  root.addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    clearTimeout(timer);
-    if (b.dataset.step) state.step = b.dataset.step;
-    if (b.dataset.area) state.area = b.dataset.area;
-    show();
+  root.querySelectorAll("[role=group]").forEach(group => {
+    group.hidden = false;
+    group.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      group.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === button));
+      if (button.dataset.area) area = button.dataset.area;
+      if (button.dataset.step) step = button.dataset.step;
+      show();
+    });
   });
-
-  // Play the three steps once, after the images have arrived.
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return show();
-  const ready = steps.map((s) => image("ny", s)).map((im) => im.decode().catch(() => {}));
-  Promise.all(ready).then(() => play(0));
 })();

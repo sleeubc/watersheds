@@ -8,7 +8,9 @@ toc: false
 [Read the paper on SSRN]({{< var links.paper >}}){.button .button-solid} [Open the slides]({{< var links.slides >}}){.button}
 :::
 
-The working paper is dated October 15, 2025. The slides, from July 2026, are more recent: they update the US estimates and the comparison with the density-threshold method. The paper has results that the slides leave out, including the comparison with the global eFUA boundaries and the population share of each country's largest city.
+The **slides** ({{< var updated.slides >}}) update the US estimates and the comparison with the density-threshold method. The **working paper** ({{< var updated.draft >}}) also covers global eFUA boundaries and the population share of each country's largest city.
+
+[How to cite and BibTeX](#cite) · [Authors and contact](#authors)
 
 ## Abstract
 

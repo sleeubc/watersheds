@@ -8,7 +8,7 @@ include-after-body:
 ---
 
 ::: lead-in
-Cities and subcentres are mountains on a smoothed density surface. The method finds every mountain, and the exact line where each one ends, with a single parameter.
+Cities and subcentres are mountains on a smoothed density surface. One setting controls how much we smooth the surface. [Try it on the New York map](#scale) or [compare the results with official US boundaries](#benchmark).
 :::
 
 ## The problem with existing boundaries
@@ -18,7 +18,7 @@ Cities and subcentres are mountains on a smoothed density surface. The method fi
 **Density thresholds** are the usual alternative: smooth the density, pick a cutoff, and call every contiguous area above it a city. The trouble is the cutoff. Try to find all three clusters below with one threshold.
 
 ```{=html}
-<div class="demo" data-demo="threshold">
+<div class="demo" data-demo="threshold" hidden>
   <svg role="img" aria-label="A density curve with three peaks, A, B and C, and a horizontal threshold."></svg>
   <div class="controls">
     <div>
@@ -28,7 +28,7 @@ Cities and subcentres are mountains on a smoothed density surface. The method fi
     </div>
   </div>
   <p class="readout" aria-live="polite"></p>
-  <p class="note">Made-up data: 150 places along a line.</p>
+  <p class="note">This example uses 150 simulated places along a line.</p>
 </div>
 ```
 
@@ -61,16 +61,18 @@ A small σ shows subcentres and a large σ shows whole cities, just as leaves ar
 
 ```{=html}
 <div class="scales" data-scales>
-  <div class="frame" role="img" aria-label="Boundaries and centres between Philadelphia and New York at the chosen value of sigma.">
+  <div class="frame" role="img" aria-label="Boundaries and centres between Philadelphia and New York.">
+    <img class="on" data-id="010" src="images/scale-010.webp" width="1500" height="1234" loading="lazy" alt="">
     <span class="place above" style="left:59%;top:36.6%">New York</span>
     <span class="place right" style="left:9.8%;top:90%">Philadelphia</span>
     <span class="place" style="left:27.4%;top:72.4%">Trenton</span>
     <span class="place" style="left:77.5%;top:16.6%">Stamford</span>
   </div>
   <div class="bar">
-    <label for="scale-slider"><output for="scale-slider"></output></label>
-    <input id="scale-slider" type="range" min="0" max="5" step="1" value="1">
-    <div class="ends"><span>Subcentres</span><span>Cities</span></div>
+    <label for="scale-slider" class="visually-hidden">Smoothing distance</label>
+    <output for="scale-slider">σ = 1.0 km · 711 centres in view</output>
+    <input hidden id="scale-slider" type="range" min="0" max="5" step="1" value="1">
+    <div hidden class="ends"><span>Subcentres</span><span>Cities</span></div>
   </div>
   <p class="note">Yellow dots are centres, with area proportional to the number of places in the basin. The <a href="{{< var links.us >}}">US map</a> has every value of σ from 0.1 to 50 km.</p>
 </div>
@@ -92,7 +94,7 @@ Nothing official says how large a subcentre should be, so we publish subcentres 
 
 We tuned a density-threshold method to the same target. It has two parameters to adjust and still matches less well.
 
-::: table-scroll
+::: {.table-scroll tabindex="0" role="region" aria-label="US boundary comparison"}
 | City Jaccard index | Watershed | Density threshold |
 |:--|--:|--:|
 | By population | **0.833** | 0.695 |
@@ -121,8 +123,8 @@ For the world we use the population grids of the Global Human Settlement Layer, 
 
 The main existing global dataset is the estimated Functional Urban Area (eFUA), which predicts commuting zones from travel times, population and income. It was designed to match OECD boundaries, and does so better by population. Our simpler method matches land area better, and does better on both measures in the United States.
 
-::: table-scroll
-| Official boundary | Method | By population | By land area |
+::: {.table-scroll tabindex="0" role="region" aria-label="Global boundary comparison"}
+| Official boundary | Method | Population | Land area |
 |:--|:--|--:|--:|
 | OECD FUAs | eFUA | **0.825** | 0.250 |
 | | Watershed, σ = 9 km | 0.762 | **0.384** |

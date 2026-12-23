@@ -6,7 +6,7 @@ page-layout: full
 ---
 
 ::: lead-in
-Explore the boundaries in the browser, or download them for your own work.
+Open an interactive map, jump to the [six Canadian cities](#canadian-cities), or [download the boundary files](#data) for your own work.
 :::
 
 ```{=html}
@@ -17,9 +17,11 @@ Explore the boundaries in the browser, or download them for your own work.
 ![](images/world-map.webp){fig-alt="City boundaries and centres in China, Korea and Japan in 2020."}
 
 ::: body
-### [Every city in the world]({{< var links.world >}})
+## [Every city in the world]({{< var links.world >}})
 
 City boundaries and centres for 1975, 1980, 1990, 2000, 2010 and 2020, at σ = 9 km. Overlay US CBSAs and commuting zones, OECD FUAs, eFUAs or Canadian metropolitan areas to compare.
+
+[Explorer updated {{< var updated.explorers.world >}}]{.explorer-date}
 :::
 :::
 
@@ -27,9 +29,11 @@ City boundaries and centres for 1975, 1980, 1990, 2000, 2010 and 2020, at σ = 9
 ![](images/us-basins.webp){fig-alt="City boundaries across the continental United States over smoothed density."}
 
 ::: body
-### [Subcentres and cities in the United States]({{< var links.us >}})
+## [Subcentres and cities in the United States]({{< var links.us >}})
 
 Centres of consumption and services at any σ from 0.1 to 50 km. Start with σ = 0.5 km for subcentres and 11.4 km for cities.
+
+[Explorer updated {{< var updated.explorers.us >}}]{.explorer-date}
 :::
 :::
 
@@ -53,11 +57,11 @@ Subcentres at σ = 0.5 km in the largest metropolitan areas. Each map is a singl
 
 Both files are on Dropbox as GeoPackages, which open in QGIS, ArcGIS, R (`sf`) and Python (`geopandas`).
 
-::: table-scroll
-| Dataset | Version | Size |
-|:--|:--|--:|
-| [Consumption centres in the United States]({{< var data.us >}}) | 0.2 | 3.5 GB, zipped |
-| [Every city in the world, 1975 to 2020]({{< var data.world >}}) | 0.1 | 185 MB |
+::: {.table-scroll .downloads}
+| Dataset | Size | Updated |
+|:--|--:|--:|
+| [US subcentres]({{< var data.us >}}) v0.2 | {{< var size.us >}} (ZIP) | {{< var updated.gis.us >}} |
+| [World cities, 1975–2020]({{< var data.world >}}) v0.1 | {{< var size.world >}} | {{< var updated.gis.world >}} |
 :::
 
 If you use the boundaries, please [cite the paper](paper.qmd#cite). The US boundaries are derived from SafeGraph points of interest (2021 edition) and the world boundaries from the GHS-POP R2023A population grids.

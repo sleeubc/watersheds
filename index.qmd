@@ -1,5 +1,6 @@
 ---
 pagetitle: "Cities as Inverted Watersheds"
+description: "How do we draw city boundaries without commuting data? Explore maps of cities worldwide from 1975 to 2020 and subcentres across the United States."
 page-layout: custom
 toc: false
 include-after-body:
@@ -9,62 +10,104 @@ include-after-body:
 ---
 
 ```{=html}
-<section class="hero" data-stage>
-<div class="stage" role="img" aria-label="The New York region: places, their smoothed density, and the subcentre boundaries drawn from it."></div>
+<div class="home" role="main">
+<section class="hero" aria-labelledby="cities-as-inverted-watersheds">
 <div class="wrap">
+<div class="intro">
+<h1 id="cities-as-inverted-watersheds">Cities as Inverted Watersheds</h1>
+<p class="subtitle">Delineating cities in scale-space</p>
 ```
 
-# Cities as Inverted Watersheds {.unlisted .unnumbered}
-
-::: subtitle
-Delineating cities in scale-space
-:::
-
 ::: pitch
-A city is a mountain of activity. Turn the density surface upside down, and the watershed algorithm that maps river basins finds its centre and draws its edge.
+Where does one city end and the next begin? We trace the valleys between peaks of activity to draw boundaries without commuting data.
 :::
 
 ::: authors
-[Sanghoon Lee]({{< var authors.sanghoon >}}), UBC Sauder, and [Seung Hoon Lee]({{< var authors.seunghoon >}}), Yonsei Economics
-:::
-
-::: actions
-[Read the paper]({{< var links.paper >}}){.button .button-solid} [World map]({{< var links.world >}}){.button} [US map]({{< var links.us >}}){.button} [Slides]({{< var links.slides >}}){.button}
+[[Sanghoon Lee]({{< var authors.sanghoon >}}) · UBC Sauder]{}
+[[Seung Hoon Lee]({{< var authors.seunghoon >}}) · Yonsei Economics]{}
 :::
 
 ```{=html}
-<div class="stage-panel">
-  <div class="switch" role="group" aria-label="Area">
-    <button type="button" data-area="ny" aria-pressed="true">New York</button>
-    <button type="button" data-area="us" aria-pressed="false">United States</button>
+<nav class="outputs" aria-label="Research outputs and update dates">
+  <div class="output-pair papers">
+    <a href="{{< var links.paper >}}"><span>Draft on SSRN</span><small>{{< var updated.draft >}}</small></a>
+    <a href="{{< var links.slides >}}"><span>Slides</span><small>{{< var updated.slides >}}</small></a>
   </div>
-  <div class="switch" role="group" aria-label="Step of the method">
-    <button type="button" data-step="places" aria-pressed="false">Places</button>
-    <button type="button" data-step="density" aria-pressed="false">Smooth</button>
-    <button type="button" data-step="basins" aria-pressed="true">Draw basins</button>
+  <h2>Map explorers</h2>
+  <div class="output-pair">
+    <a href="{{< var links.us >}}"><span>US subcentres<span class="visually-hidden"> map explorer</span></span><small>Updated {{< var updated.explorers.us >}}</small></a>
+    <a href="{{< var links.world >}}"><span>World cities<span class="visually-hidden"> map explorer</span></span><small>Updated {{< var updated.explorers.world >}}</small></a>
   </div>
-  <p class="caption" aria-live="polite">With a small σ, every peak and its basin is a subcentre.</p>
+  <h2>GIS files · GeoPackage</h2>
+  <div class="output-pair">
+    <a href="{{< var data.us >}}"><span>US subcentres<span class="visually-hidden"> GIS file on Dropbox</span></span><small><span class="visually-hidden">Updated </span>{{< var updated.gis.us >}} · {{< var size.us >}}</small></a>
+    <a href="{{< var data.world >}}"><span>World cities<span class="visually-hidden"> GIS file on Dropbox</span></span><small><span class="visually-hidden">Updated </span>{{< var updated.gis.world >}} · {{< var size.world >}}</small></a>
+  </div>
+</nav>
+</div>
+<div class="stage-panel" data-stage>
+  <div class="stage-tools">
+    <div class="regions" role="group" aria-label="Map area" hidden>
+      <button type="button" data-area="ny" aria-pressed="true">New York</button>
+      <button type="button" data-area="us" aria-pressed="false">United States</button>
+    </div>
+    <a href="#turn-the-surface-over">How it works ↓</a>
+  </div>
+  <div class="stage" role="img" aria-label="New York region, with blue lines marking the boundaries of subcentres.">
+    <img class="on" data-id="ny-basins" src="images/ny-basins.webp" width="1920" height="1080" alt="" fetchpriority="high">
+  </div>
+  <div class="layers" role="group" aria-label="Steps in drawing the boundaries" hidden>
+    <button type="button" data-step="places" aria-pressed="false"><span>1</span> Places</button>
+    <button type="button" data-step="density" aria-pressed="false"><span>2</span> Density</button>
+    <button type="button" data-step="basins" aria-pressed="true"><span>3</span> Boundaries</button>
+  </div>
+  <p class="caption" aria-live="polite" aria-atomic="true">Blue lines separate subcentres in the New York region. Brighter areas have more shops and services.</p>
 </div>
 </div>
 </section>
 ```
 
-::::: band
+::::: {.band .results}
+:::: wrap
+## What the boundaries reveal {#what-the-new-boundaries-show}
+
+::: facts
+::: {}
+### [0.66M to 1.42M](findings.qmd#median) {.unlisted}
+Rank everyone in the world by the size of their city. The person in the middle lived in a city of 660,000 in 1975 and 1.42 million in 2020.
+:::
+
+::: {}
+### [36,653 cities](findings.qmd#growth) {.unlisted}
+The number of cities worldwide in 2020 was close to the 35,584 in 1975. Most urban growth came from existing cities.
+:::
+
+::: {}
+### [10,000 residents](findings.qmd#income) {.unlisted}
+Among US cities with at least 10,000 residents, larger cities had higher average incomes. In smaller cities, the pattern reversed.
+:::
+:::
+
+[All findings and figures →](findings.qmd)
+::::
+:::::
+
+::::: {.band .wash}
 :::: {.wrap .idea .on-light}
 ::: {}
 ## Turn the surface over
 
 Count the shops, restaurants and services in every small cell of a map, smooth the counts, and a city looks like a mountain range. The hard part is saying where one mountain stops and the next begins.
 
-Inverted, each mountain becomes a basin. A drop of water placed anywhere runs down to one lowest point, and all the places that drain to the same point form one city.
+Turn the surface upside down and each mountain becomes a basin. Water flows to the lowest point in each basin. All the places that drain to the same point form one city.
 
-The only choice is how much to smooth. A little smoothing keeps the subcentres inside a city apart. More smoothing merges them into the city itself.
+Increase the smoothing (σ) to merge neighbouring subcentres into a city. [Try six scales around New York](method.qmd#scale).
 
-[How the method works](method.qmd)
+How closely do the boundaries match official US areas? On a scale from 0 to 1, the population overlap is **0.833** for our method and **0.695** for a density threshold. [Compare the methods](method.qmd#benchmark).
 :::
 
 ```{=html}
-<div class="demo" data-demo="watershed">
+<div class="demo" data-demo="watershed" hidden>
   <svg role="img" aria-label="A density curve along a line, divided into one coloured basin per peak."></svg>
   <div class="controls">
     <div>
@@ -78,28 +121,9 @@ The only choice is how much to smooth. A little smoothing keeps the subcentres i
     </div>
   </div>
   <p class="readout" aria-live="polite"></p>
-  <p class="note">Made-up data: 150 places along a line. Yellow dots are centres; blue lines are boundaries.</p>
+  <p class="note">This example uses 150 simulated places along a line. Yellow dots mark centres and blue lines mark boundaries.</p>
 </div>
 ```
-::::
-:::::
-
-::::: {.band .wash}
-:::: wrap
-## What the new boundaries show
-
-The same definition of a city, applied to every country and to places too small for official statistics, makes new comparisons possible.
-
-```{=html}
-<ul class="facts">
-<li><div class="figure-number">0.66M to 1.42M</div><p>The population of the city where the median person in the world lived, in 1975 and in 2020.</p></li>
-<li><div class="figure-number">36,653 cities</div><p>The number of cities worldwide in 2020, almost the same as the 35,584 in 1975. The world urbanized because existing cities grew.</p></li>
-<li><div class="figure-number">+0.08, then −0.06</div><p>The elasticity of average income with respect to population in US cities above and below 10,000 people. Big cities have an income premium; very small ones do not.</p></li>
-<li><div class="figure-number">0.83 against 0.70</div><p>Overlap with official US metropolitan areas by population, where 1 is a perfect match, for our method and for a density threshold tuned to the same target.</p></li>
-</ul>
-```
-
-[All findings, with figures](findings.qmd)
 ::::
 :::::
 
@@ -112,7 +136,7 @@ The same definition of a city, applied to every country and to places too small 
 ```
 
 ::: map-card
-![](images/world-map.webp){fig-alt="City boundaries and centres in China, Korea and Japan in 2020."}
+![](images/world-map.webp){fig-alt="City boundaries and centres in China, Korea and Japan in 2020." loading="lazy"}
 
 ::: body
 ### [Every city in the world]({{< var links.world >}}) {.unlisted}
@@ -122,7 +146,7 @@ City boundaries for six years from 1975 to 2020, with official definitions to co
 :::
 
 ::: map-card
-![](images/us-basins.webp){fig-alt="City boundaries across the continental United States over smoothed density."}
+![](images/us-basins.webp){fig-alt="City boundaries across the continental United States over smoothed density." loading="lazy"}
 
 ::: body
 ### [Subcentres and cities in the United States]({{< var links.us >}}) {.unlisted}
@@ -152,7 +176,7 @@ There are also [maps of six Canadian cities](maps.qmd#canadian-cities) and [boun
 
 [Paper on SSRN]({{< var links.paper >}})
 
-[Slides, July 2026]({{< var links.slides >}})
+[Slides, {{< var updated.slides >}}]({{< var links.slides >}})
 
 [How to cite](paper.qmd#cite)
 
@@ -160,3 +184,7 @@ There are also [maps of six Canadian cities](maps.qmd#canadian-cities) and [boun
 :::
 ::::
 :::::
+
+```{=html}
+</div>
+```
